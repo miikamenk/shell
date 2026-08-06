@@ -163,6 +163,14 @@ QtObject {
                 Component {
                     BarClock {}
                 }
+
+                // Other panel sub-pages
+                Component {
+                    SessionPanel {}
+                }
+                Component {
+                    BorderPanel {}
+                }
             }
         },
         Component {
