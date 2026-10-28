@@ -14,6 +14,7 @@ import qs.modules.background
 import qs.modules.cheatsheet
 import qs.modules.drawers
 import qs.modules.lock
+import qs.modules.overview
 import qs.modules.polkit
 import qs.daemons
 
@@ -53,6 +54,7 @@ ShellRoot {
     Drawers {}
     AreaPicker {}
     Cheatsheet {}
+    Overview {}
 
     Loader {
         active: Config.lock.enabled
