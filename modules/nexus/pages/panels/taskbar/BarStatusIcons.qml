@@ -9,6 +9,7 @@ PageBase {
     id: root
 
     readonly property var builtinIcons: ({
+            privacy: Tr.tr("Privacy indicators"),
             lockStatus: Tr.tr("Lock keys"),
             kbLayout: Tr.tr("Keyboard layout"),
             audio: Tr.tr("Speakers"),

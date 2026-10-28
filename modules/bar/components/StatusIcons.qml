@@ -37,6 +37,8 @@ StyledRect {
     function collapsed(entry: var): bool {
         if (entry.id === "lockStatus")
             return !Hypr.capsLock && !Hypr.numLock;
+        if (entry.id === "privacy")
+            return !Privacy.anyInUse;
         return false;
     }
 
@@ -74,6 +76,12 @@ StyledRect {
                             colour: root.colour
                             parentSpacing: root.spacing
                         }
+                    }
+                }
+                DelegateChoice {
+                    roleValue: "privacy"
+                    delegate: EntryWrapper {
+                        PrivacyStatus {}
                     }
                 }
                 DelegateChoice {
