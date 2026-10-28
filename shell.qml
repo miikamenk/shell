@@ -6,6 +6,7 @@
 
 import QtQuick
 import Quickshell
+import Caelestia
 import Caelestia.Config
 import qs.services
 import qs.modules.areapicker
@@ -18,6 +19,10 @@ import qs.daemons
 
 ShellRoot {
     id: root
+
+    // Evaluated before any child completes, so the icon theme loads on the main thread
+    // before the first asynchronous icon request (see CUtils::warmUpIconTheme)
+    readonly property bool iconThemeReady: CUtils.warmUpIconTheme()
 
     settings.watchFiles: true
 

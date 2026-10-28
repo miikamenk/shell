@@ -2,6 +2,7 @@
 
 #include <qdir.h>
 #include <qfileinfo.h>
+#include <qicon.h>
 #include <qloggingcategory.h>
 #include <qmetaobject.h>
 #include <qqmlengine.h>
@@ -75,6 +76,13 @@ void CUtils::saveItem(
             });
         },
         Qt::SingleShotConnection);
+}
+
+// Platform themes (KDE's in particular) set up their icon engine on the first icon lookup. If that
+// lookup comes from an asynchronous Image it happens on the QQuickPixmapReader thread, the engine is
+// parented across threads and app icons can stay blank for the whole session.
+bool CUtils::warmUpIconTheme() {
+    return !QIcon::fromTheme(QStringLiteral("application-x-executable")).pixmap(16).isNull();
 }
 
 bool CUtils::copyFile(const QUrl& source, const QUrl& target, bool overwrite) {
