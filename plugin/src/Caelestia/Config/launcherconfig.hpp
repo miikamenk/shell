@@ -70,6 +70,7 @@ class LauncherConfig : public settings::ObjectNode {
     CONFIG_GLOBAL_PROPERTY(QString, filePrefix, u"/"_s)
     CONFIG_GLOBAL_PROPERTY(QString, webPrefix, u"?"_s)
     CONFIG_GLOBAL_PROPERTY(QString, commandPrefix, u"$"_s)
+    CONFIG_GLOBAL_PROPERTY(bool, inlineConversion, true)
     CONFIG_GLOBAL_PROPERTY(QString, defaultWebEngine, u"g"_s)
     CONFIG_GLOBAL_LIST(LauncherWebEngineList, webEngines,
         DEFAULT_ARG({

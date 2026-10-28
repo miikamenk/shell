@@ -69,6 +69,8 @@ Item {
                         Wallpapers.previewColourLock = true;
                     Wallpapers.setWallpaper(currentItem.modelData.path);
                     root.screenState.launcher = false;
+                } else if (list.currentList.state === "convert") {
+                    currentItem.onClicked();
                 } else if (["files", "web", "command"].includes(list.currentList.state)) {
                     currentItem.modelData.onClicked(list.currentList, false);
                 } else if (text.startsWith(GlobalConfig.launcher.actionPrefix)) {

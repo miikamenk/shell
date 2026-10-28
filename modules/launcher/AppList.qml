@@ -26,6 +26,16 @@ StyledListView {
             displayText = search.text;
     }
 
+    // "10 usd to eur", "5km in mi", "30c to f"
+    function isConversion(text: string): bool {
+        return GlobalConfig.launcher.inlineConversion === true && /^\s*[$€£¥]?[-+]?\d[\d.,]*\s*[^\s\d]\S*(\s+[^\s\d]\S*)?\s+(to|in|as|->|→)\s+[^\s\d]\S*\s*$/i.test(text);
+    }
+
+    // Rewrites conversions into something qalculate reads the way people mean them
+    function conversionExpr(text: string): string {
+        return text.replace(/\s+(in|as|->|→)\s+/i, " to ").replace(/(^|\d|\s)°?([cfk])(?=\s|$)/gi, (m, pre, unit) => `${pre}${unit.toLowerCase() === "k" ? "K" : `°${unit.toUpperCase()}`}`).replace(/\b([kmgtp]i?)b\b/gi, (m, p) => p.length === 2 ? `${p[0].toUpperCase()}iB` : p.toLowerCase() === "k" ? "kB" : `${p.toUpperCase()}B`);
+    }
+
     function stateForText(text: string): string {
         const prefix = GlobalConfig.launcher.actionPrefix;
         if (text.startsWith(prefix)) {
@@ -43,6 +53,8 @@ StyledListView {
             return "web";
         if (conf.commandPrefix && text.startsWith(conf.commandPrefix))
             return "command";
+        if (isConversion(text))
+            return "convert";
 
         return "apps";
     }
@@ -52,6 +64,7 @@ StyledListView {
         case "actions":
             return Actions.query(text);
         case "calc":
+        case "convert":
             return [0];
         case "scheme":
             return Schemes.query(text);
@@ -143,6 +156,13 @@ StyledListView {
         },
         State {
             name: "calc"
+
+            PropertyChanges {
+                root.delegate: calcItem
+            }
+        },
+        State {
+            name: "convert"
 
             PropertyChanges {
                 root.delegate: calcItem

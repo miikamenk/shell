@@ -175,11 +175,18 @@ PageBase {
         }
 
         ToggleRow {
-            last: true
             text: Tr.tr("Enable dangerous actions")
             subtext: Tr.tr("Allow actions that shut down or log out")
             checked: GlobalConfig.launcher.enableDangerousActions
             onToggled: GlobalConfig.launcher.enableDangerousActions = checked
+        }
+
+        ToggleRow {
+            last: true
+            text: Tr.tr("Inline conversions")
+            subtext: Tr.tr("Convert units and currencies typed straight into the search, like \"10 usd to eur\"")
+            checked: GlobalConfig.launcher.inlineConversion
+            onToggled: GlobalConfig.launcher.inlineConversion = checked
         }
 
         // Fuzzy search
