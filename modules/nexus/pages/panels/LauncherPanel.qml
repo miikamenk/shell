@@ -21,6 +21,39 @@ PageBase {
         }
     ]
     readonly property list<string> fileBackendValues: ["fd", "plocate"]
+    readonly property list<var> engineFields: [
+        {
+            key: "key",
+            label: Tr.tr("Key"),
+            type: "text",
+            hint: Tr.tr("Type this after the prefix to search only this engine"),
+            placeholder: "yt",
+            defaultValue: ""
+        },
+        {
+            key: "name",
+            label: Tr.tr("Name"),
+            type: "text",
+            placeholder: "YouTube",
+            defaultValue: ""
+        },
+        {
+            key: "icon",
+            label: Tr.tr("Icon"),
+            type: "text",
+            hint: Tr.tr("Material symbol name"),
+            placeholder: "travel_explore",
+            defaultValue: "travel_explore"
+        },
+        {
+            key: "url",
+            label: Tr.tr("URL"),
+            type: "text",
+            hint: Tr.tr("%s is replaced with the search"),
+            placeholder: "https://www.youtube.com/results?search_query=%s",
+            defaultValue: ""
+        }
+    ]
 
     title: Tr.tr("Launcher")
     isSubPage: true
@@ -198,6 +231,55 @@ PageBase {
             text: Tr.tr("Launcher actions")
             subtext: Tr.tr("%n action(s)", "", GlobalConfig.launcher.actions.length)
             onClicked: root.nState.openSubPage(15)
+        }
+
+        // Web search
+        SectionHeader {
+            text: Tr.tr("Web search")
+        }
+
+        TextFieldRow {
+            first: true
+            label: Tr.tr("Prefix")
+            subtext: Tr.tr("Start a search with this to search the web, empty turns it off")
+            value: GlobalConfig.launcher.webPrefix
+            placeholderText: Tr.trCtx("Off", "launcher prefix disabled")
+            maximumLength: 2
+            smallField: true
+            validate: /^[^a-zA-Z0-9\s]{1,2}$/
+            onEditingFinished: value => {
+                if (!value || field.valid)
+                    GlobalConfig.launcher.webPrefix = value;
+            }
+        }
+
+        TextFieldRow {
+            label: Tr.tr("Default engine")
+            subtext: Tr.tr("Key of the engine listed first")
+            value: GlobalConfig.launcher.defaultWebEngine
+            smallField: true
+            onEditingFinished: value => GlobalConfig.launcher.defaultWebEngine = value
+        }
+
+        ObjectListEditor {
+            function labelFor(item: var): string {
+                return item.name || Tr.tr("Unnamed engine");
+            }
+
+            function subtextFor(item: var): string {
+                return item.key ? `${GlobalConfig.launcher.webPrefix}${item.key} · ${item.url}` : item.url;
+            }
+
+            first: false
+            rootParent: root.flickable
+            values: GlobalConfig.launcher.webEngines
+            fields: root.engineFields
+            rowIcon: "travel_explore"
+            addLabel: Tr.tr("Add engine")
+            addHeader: Tr.tr("Add search engine")
+            editHeader: Tr.tr("Edit search engine")
+            emptyLabel: Tr.tr("No search engines")
+            onEdited: values => GlobalConfig.launcher.webEngines = values
         }
 
         // File search

@@ -39,6 +39,8 @@ StyledListView {
         const conf = GlobalConfig.launcher;
         if (conf.filePrefix && text.startsWith(conf.filePrefix))
             return "files";
+        if (conf.webPrefix && text.startsWith(conf.webPrefix))
+            return "web";
 
         return "apps";
     }
@@ -53,6 +55,8 @@ StyledListView {
             return Schemes.query(text);
         case "variant":
             return M3Variants.query(text);
+        case "web":
+            return WebSearch.query(text);
         case "files":
             return Files.results.length > 0 ? Files.results : [Files.placeholder];
         default:
@@ -107,6 +111,13 @@ StyledListView {
         },
         State {
             name: "actions"
+
+            PropertyChanges {
+                root.delegate: actionItem
+            }
+        },
+        State {
+            name: "web"
 
             PropertyChanges {
                 root.delegate: actionItem

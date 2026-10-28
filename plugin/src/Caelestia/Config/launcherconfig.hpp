@@ -37,6 +37,17 @@ class LauncherAction : public settings::ObjectNode {
 };
 CONFIG_LIST_TYPE(LauncherAction, LauncherActionList)
 
+class LauncherWebEngine : public settings::ObjectNode {
+    CONFIG_NODE(LauncherWebEngine, settings::ObjectNode)
+
+    CONFIG_PROPERTY(QString, key, {})
+    CONFIG_PROPERTY(QString, name, {})
+    CONFIG_PROPERTY(QString, icon, u"travel_explore"_s)
+    // %s is replaced with the url-encoded query
+    CONFIG_PROPERTY(QString, url, {})
+};
+CONFIG_LIST_TYPE(LauncherWebEngine, LauncherWebEngineList)
+
 class LauncherFileSearch : public settings::ObjectNode {
     CONFIG_NODE(LauncherFileSearch, settings::ObjectNode)
 
@@ -57,6 +68,25 @@ class LauncherConfig : public settings::ObjectNode {
     CONFIG_GLOBAL_PROPERTY(QString, specialPrefix, u"@"_s)
     CONFIG_GLOBAL_PROPERTY(QString, actionPrefix, u">"_s)
     CONFIG_GLOBAL_PROPERTY(QString, filePrefix, u"/"_s)
+    CONFIG_GLOBAL_PROPERTY(QString, webPrefix, u"?"_s)
+    CONFIG_GLOBAL_PROPERTY(QString, defaultWebEngine, u"g"_s)
+    CONFIG_GLOBAL_LIST(LauncherWebEngineList, webEngines,
+        DEFAULT_ARG({
+            vmap({ { u"key"_s, u"g"_s }, { u"name"_s, u"Google"_s }, { u"icon"_s, u"travel_explore"_s },
+                { u"url"_s, u"https://www.google.com/search?q=%s"_s } }),
+            vmap({ { u"key"_s, u"d"_s }, { u"name"_s, u"DuckDuckGo"_s }, { u"icon"_s, u"search"_s },
+                { u"url"_s, u"https://duckduckgo.com/?q=%s"_s } }),
+            vmap({ { u"key"_s, u"yt"_s }, { u"name"_s, u"YouTube"_s }, { u"icon"_s, u"smart_display"_s },
+                { u"url"_s, u"https://www.youtube.com/results?search_query=%s"_s } }),
+            vmap({ { u"key"_s, u"w"_s }, { u"name"_s, u"Wikipedia"_s }, { u"icon"_s, u"menu_book"_s },
+                { u"url"_s, u"https://en.wikipedia.org/w/index.php?search=%s"_s } }),
+            vmap({ { u"key"_s, u"aw"_s }, { u"name"_s, u"Arch Wiki"_s }, { u"icon"_s, u"library_books"_s },
+                { u"url"_s, u"https://wiki.archlinux.org/index.php?search=%s"_s } }),
+            vmap({ { u"key"_s, u"aur"_s }, { u"name"_s, u"AUR"_s }, { u"icon"_s, u"package_2"_s },
+                { u"url"_s, u"https://aur.archlinux.org/packages?K=%s"_s } }),
+            vmap({ { u"key"_s, u"gh"_s }, { u"name"_s, u"GitHub"_s }, { u"icon"_s, u"code"_s },
+                { u"url"_s, u"https://github.com/search?q=%s"_s } }),
+        }))
     CONFIG_GLOBAL_PROPERTY(bool, enableDangerousActions, false)
     CONFIG_PROPERTY(int, dragThreshold, 50)
     CONFIG_GLOBAL_PROPERTY(bool, vimKeybinds, false)

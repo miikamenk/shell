@@ -69,7 +69,7 @@ Item {
                         Wallpapers.previewColourLock = true;
                     Wallpapers.setWallpaper(currentItem.modelData.path);
                     root.screenState.launcher = false;
-                } else if (["files"].includes(list.currentList.state)) {
+                } else if (["files", "web"].includes(list.currentList.state)) {
                     currentItem.modelData.onClicked(list.currentList, false);
                 } else if (text.startsWith(GlobalConfig.launcher.actionPrefix)) {
                     if (text.startsWith(`${GlobalConfig.launcher.actionPrefix}calc `))
