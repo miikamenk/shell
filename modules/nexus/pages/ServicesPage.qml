@@ -99,6 +99,20 @@ PageBase {
             onClicked: root.nState.openSubPage(1)
         }
 
+        // Security
+        SectionHeader {
+            text: Tr.tr("Security")
+        }
+
+        ToggleRow {
+            first: true
+            last: true
+            text: Tr.tr("Polkit agent")
+            subtext: Tr.tr("Ask for administrator passwords with the shell's own prompt")
+            checked: GlobalConfig.general.polkitAgent
+            onToggled: GlobalConfig.general.polkitAgent = checked
+        }
+
         // Polling
         SectionHeader {
             text: Tr.tr("Polling")
