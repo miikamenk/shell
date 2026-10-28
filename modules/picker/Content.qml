@@ -21,9 +21,14 @@ Item {
             icon: "content_paste",
             text: Tr.tr("Clipboard"),
             placeholder: Tr.tr("Search clipboard history")
+        },
+        {
+            icon: "mood",
+            text: Tr.tr("Emoji"),
+            placeholder: Tr.tr("Search emoji, symbols and kaomoji")
         }
     ]
-    readonly property var currentView: views.currentIndex === 0 ? clipboardList : null
+    readonly property var currentView: views.currentIndex === 0 ? clipboardList : emojiGrid
 
     function close(): void {
         screenState.picker = false;
@@ -53,13 +58,14 @@ Item {
             Repeater {
                 model: root.tabs
 
-                TextButton {
+                IconTextButton {
                     required property var modelData
                     required property int index
 
                     Layout.fillWidth: true
                     isRound: true
-                    type: TextButton.Tonal
+                    type: IconTextButton.Tonal
+                    icon: modelData.icon
                     checked: root.screenState.pickerTab === index
                     isToggle: true
                     text: modelData.text
@@ -81,6 +87,17 @@ Item {
                 search: search.text
                 onActivated: (entry, paste) => {
                     Clipboard.copy(entry, paste);
+                    if (paste || GlobalConfig.picker.closeOnCopy)
+                        root.close();
+                }
+            }
+
+            EmojiGrid {
+                id: emojiGrid
+
+                search: search.text
+                onActivated: (text, paste) => {
+                    Emojis.use(text, paste);
                     if (paste || GlobalConfig.picker.closeOnCopy)
                         root.close();
                 }
@@ -113,6 +130,12 @@ Item {
                     event.accepted = true;
                 } else if (event.key === Qt.Key_Backtab && ctrl) {
                     root.setTab(root.screenState.pickerTab - 1);
+                    event.accepted = true;
+                } else if (event.key === Qt.Key_Tab && root.currentView === emojiGrid) {
+                    emojiGrid.moveNext();
+                    event.accepted = true;
+                } else if (event.key === Qt.Key_Backtab && root.currentView === emojiGrid) {
+                    emojiGrid.movePrev();
                     event.accepted = true;
                 } else if (ctrl && (event.key === Qt.Key_J || event.key === Qt.Key_N)) {
                     root.currentView?.moveDown();

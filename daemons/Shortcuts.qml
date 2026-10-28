@@ -127,12 +127,28 @@ Scope {
         onPressed: root.togglePicker(0)
     }
 
+    // qmllint disable unresolved-type
+    CustomShortcut {
+        // qmllint enable unresolved-type
+        name: "emoji"
+        description: "Toggle emoji picker"
+        onPressed: root.togglePicker(1)
+    }
+
     IpcHandler {
         function toggle(): void {
             root.togglePicker(0);
         }
 
         target: "clipboard"
+    }
+
+    IpcHandler {
+        function toggle(): void {
+            root.togglePicker(1);
+        }
+
+        target: "emoji"
     }
 
     // Called by the wl-paste --watch hooks on every copy
