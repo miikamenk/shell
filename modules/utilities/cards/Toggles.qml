@@ -146,6 +146,18 @@ StyledRect {
                     }
                 }
                 DelegateChoice {
+                    roleValue: "colourPicker"
+                    delegate: Toggle {
+                        icon: "colorize"
+                        inactiveOnColour: Colours.palette.m3onSurfaceVariant
+                        isToggle: false
+                        onClicked: {
+                            root.screenState.utilities = false;
+                            ColourPicker.pick();
+                        }
+                    }
+                }
+                DelegateChoice {
                     roleValue: "vpn"
                     delegate: Toggle {
                         icon: "vpn_key"

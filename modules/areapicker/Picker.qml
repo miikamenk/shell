@@ -612,6 +612,10 @@ MouseArea {
             // Get out of the way while selecting
             shown: root.opacity > 0 && !root.pressed && !root.loader.closing // qmllint disable missing-property
             onCloseRequested: closeAnim.start()
+            onColourRequested: {
+                root.loader.pickColour = true; // qmllint disable missing-property
+                closeAnim.start();
+            }
         }
     }
 

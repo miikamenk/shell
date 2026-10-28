@@ -130,6 +130,12 @@ class LauncherConfig : public settings::ObjectNode {
                 { u"command"_s, QStringList{ u"suspendThenHibernate"_s } },
             }),
             vmap({
+                { u"name"_s, markCtx(u"Colour picker"_s, u"launcher action"_s) },
+                { u"icon"_s, u"colorize"_s },
+                { u"description"_s, mark(u"Pick a colour from the screen and copy it"_s) },
+                { u"command"_s, QStringList{ u"caelestia"_s, u"shell"_s, u"colourpicker"_s, u"pick"_s } },
+            }),
+            vmap({
                 { u"name"_s, markCtx(u"Settings"_s, u"launcher action"_s) },
                 { u"icon"_s, u"settings"_s },
                 { u"description"_s, mark(u"Configure the shell"_s) },

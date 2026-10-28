@@ -21,6 +21,7 @@ Item {
     readonly property bool hovered: hover.hovered
 
     signal closeRequested
+    signal colourRequested
 
     implicitWidth: bar.implicitWidth + Tokens.spacing.small + fab.implicitWidth
     implicitHeight: bar.implicitHeight
@@ -103,6 +104,12 @@ Item {
                 label: Tr.tr("Text")
                 checked: root.action === "ocr"
                 onClicked: root.loader.action = "ocr" // qmllint disable missing-property
+            }
+
+            ToolButton {
+                icon: "colorize"
+                label: Tr.tr("Colour")
+                onClicked: root.colourRequested()
             }
 
             ToolButton {

@@ -30,6 +30,7 @@ Scope {
         root.circle = action === "search" && searchUsesCircle;
         root.freeze = freeze;
         root.closing = false;
+        root.pickColour = false;
         root.recording = false;
         root.activeAsync = true;
     }
@@ -42,12 +43,21 @@ Scope {
         property bool circle
         property bool freeze
         property bool closing
+        // Hand off to hyprpicker once the picker has gone
+        property bool pickColour
         // Set once a region recording starts; the picker stays as a click-through
         // border on that screen until the recording stops
         property bool recording
         property string recordScreen
 
         readonly property bool isRecord: action === "record" || action === "recordSound"
+
+        onActiveChanged: {
+            if (!active && pickColour) {
+                pickColour = false;
+                ColourPicker.pick();
+            }
+        }
 
         Variants {
             model: Screens.screens

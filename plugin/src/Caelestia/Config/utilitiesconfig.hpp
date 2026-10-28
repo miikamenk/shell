@@ -92,6 +92,7 @@ class UtilitiesConfig : public settings::ObjectNode {
             LIST_ENTRY(gameMode, true),
             LIST_ENTRY(wallpaperPlaying, true),
             LIST_ENTRY(dnd, true),
+            LIST_ENTRY(colourPicker, true),
             LIST_ENTRY(vpn, false),
         }))
 };

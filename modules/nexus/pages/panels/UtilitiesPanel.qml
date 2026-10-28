@@ -150,6 +150,14 @@ PageBase {
         }
 
         ToggleRow {
+            text: Tr.tr("Colour picker")
+            subtext: Tr.tr("Pick a colour from the screen")
+            disabled: !Config.utilities.cards.quickToggles
+            checked: root.isToggleOn("colourPicker")
+            onToggled: root.setToggleOn("colourPicker", checked)
+        }
+
+        ToggleRow {
             last: true
             text: Tr.tr("VPN")
             subtext: Tr.tr("Connect or disconnect the VPN")

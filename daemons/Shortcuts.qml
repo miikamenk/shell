@@ -146,6 +146,26 @@ Scope {
         target: "nexus"
     }
 
+    // qmllint disable unresolved-type
+    CustomShortcut {
+        // qmllint enable unresolved-type
+        name: "colourPicker"
+        description: "Pick a colour from the screen"
+        onPressed: ColourPicker.pick()
+    }
+
+    IpcHandler {
+        function pick(): void {
+            ColourPicker.pick();
+        }
+
+        function last(): string {
+            return ColourPicker.history[0] ?? "";
+        }
+
+        target: "colourpicker"
+    }
+
     IpcHandler {
         function info(title: string, message: string, icon: string): void {
             Toaster.toast(title, message, icon, Toast.Info);
