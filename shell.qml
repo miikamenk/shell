@@ -33,6 +33,7 @@ ShellRoot {
         Players;
         Brightness;
         NightLight;
+        Timers;
         Weather.reload();
 
         if (GlobalConfig.utilities.vpn.enabled)

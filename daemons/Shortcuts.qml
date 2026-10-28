@@ -248,6 +248,23 @@ Scope {
     }
 
     IpcHandler {
+        // Duration like "10m", "1h30m" or "25:00", optionally followed by a name
+        function start(duration: string, name: string): void {
+            Timers.addTimer(Timers.parseDuration(duration), name);
+        }
+
+        function stopwatch(): void {
+            Timers.toggleStopwatch();
+        }
+
+        function pomodoro(): void {
+            Timers.togglePomodoro();
+        }
+
+        target: "timers"
+    }
+
+    IpcHandler {
         function info(title: string, message: string, icon: string): void {
             Toaster.toast(title, message, icon, Toast.Info);
         }

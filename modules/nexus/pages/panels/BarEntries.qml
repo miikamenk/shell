@@ -2,6 +2,7 @@ pragma ComponentBehavior: Bound
 
 import QtQuick.Layouts
 import Caelestia.Config
+import Caelestia.I18n
 import qs.modules.nexus.common
 
 PageBase {
@@ -12,6 +13,7 @@ PageBase {
             workspaces: qsTr("Workspaces"),
             activeWindow: qsTr("Active window"),
             tray: qsTr("System tray"),
+            timer: Tr.tr("Running timer"),
             clock: qsTr("Clock"),
             statusIcons: qsTr("Status icons"),
             power: qsTr("Power button"),

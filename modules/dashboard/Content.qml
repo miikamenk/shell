@@ -40,6 +40,12 @@ Item {
                 iconName: "cloud",
                 text: Tr.tr("Weather"),
                 enabled: Config.dashboard.showWeather
+            },
+            {
+                component: plannerComponent,
+                iconName: "event_note",
+                text: Tr.tr("Planner"),
+                enabled: Config.dashboard.showPlanner
             }
         ];
         return allTabs.filter(tab => tab.enabled);
@@ -184,6 +190,12 @@ Item {
                 id: weatherComponent
 
                 WeatherTab {}
+            }
+
+            Component {
+                id: plannerComponent
+
+                Planner {}
             }
 
             Behavior on contentX {

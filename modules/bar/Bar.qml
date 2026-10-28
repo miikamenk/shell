@@ -159,6 +159,15 @@ ColumnLayout {
                 }
             }
             DelegateChoice {
+                roleValue: "timer"
+                delegate: EntryWrapper {
+                    TimerStatus {
+                        objectName: "taskbarTimer"
+                        screenState: root.screenState
+                    }
+                }
+            }
+            DelegateChoice {
                 roleValue: "clock"
                 delegate: EntryWrapper {
                     Clock {

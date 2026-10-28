@@ -71,10 +71,76 @@ PageBase {
         }
 
         ToggleRow {
-            last: true
             text: Tr.tr("Weather")
             checked: Config.dashboard.showWeather
             onToggled: GlobalConfig.dashboard.showWeather = checked
+        }
+
+        ToggleRow {
+            last: true
+            text: Tr.tr("Planner")
+            subtext: Tr.tr("Timers, pomodoro, stopwatch, todo list and notes")
+            checked: Config.dashboard.showPlanner
+            onToggled: GlobalConfig.dashboard.showPlanner = checked
+        }
+
+        // Pomodoro
+        SectionHeader {
+            text: Tr.tr("Pomodoro")
+        }
+
+        StepperRow {
+            first: true
+            label: Tr.tr("Focus length")
+            subtext: Tr.tr("Minutes")
+            value: GlobalConfig.services.pomodoro.work
+            from: 1
+            to: 120
+            stepSize: 5
+            onMoved: v => GlobalConfig.services.pomodoro.work = Math.round(v)
+        }
+
+        StepperRow {
+            label: Tr.tr("Short break")
+            subtext: Tr.tr("Minutes")
+            value: GlobalConfig.services.pomodoro.shortBreak
+            from: 1
+            to: 60
+            stepSize: 1
+            onMoved: v => GlobalConfig.services.pomodoro.shortBreak = Math.round(v)
+        }
+
+        StepperRow {
+            label: Tr.tr("Long break")
+            subtext: Tr.tr("Minutes")
+            value: GlobalConfig.services.pomodoro.longBreak
+            from: 1
+            to: 120
+            stepSize: 5
+            onMoved: v => GlobalConfig.services.pomodoro.longBreak = Math.round(v)
+        }
+
+        StepperRow {
+            label: Tr.tr("Sessions before a long break")
+            value: GlobalConfig.services.pomodoro.cyclesBeforeLongBreak
+            from: 1
+            to: 12
+            stepSize: 1
+            onMoved: v => GlobalConfig.services.pomodoro.cyclesBeforeLongBreak = Math.round(v)
+        }
+
+        ToggleRow {
+            text: Tr.tr("Start the next phase automatically")
+            checked: GlobalConfig.services.pomodoro.autoAdvance
+            onToggled: GlobalConfig.services.pomodoro.autoAdvance = checked
+        }
+
+        ToggleRow {
+            last: true
+            text: Tr.tr("Alarm sound")
+            subtext: Tr.tr("Play a sound when a timer or phase ends")
+            checked: GlobalConfig.services.timerSound
+            onToggled: GlobalConfig.services.timerSound = checked
         }
 
         // Performance widgets
