@@ -233,6 +233,27 @@ PageBase {
             onClicked: root.nState.openSubPage(15)
         }
 
+        // Shell commands
+        SectionHeader {
+            text: Tr.tr("Shell commands")
+        }
+
+        TextFieldRow {
+            first: true
+            last: true
+            label: Tr.tr("Prefix")
+            subtext: Tr.tr("Start with this to run a shell command, empty turns it off")
+            value: GlobalConfig.launcher.commandPrefix
+            placeholderText: Tr.trCtx("Off", "launcher prefix disabled")
+            maximumLength: 2
+            smallField: true
+            validate: /^[^a-zA-Z0-9\s]{1,2}$/
+            onEditingFinished: value => {
+                if (!value || field.valid)
+                    GlobalConfig.launcher.commandPrefix = value;
+            }
+        }
+
         // Web search
         SectionHeader {
             text: Tr.tr("Web search")

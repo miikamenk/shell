@@ -41,6 +41,8 @@ StyledListView {
             return "files";
         if (conf.webPrefix && text.startsWith(conf.webPrefix))
             return "web";
+        if (conf.commandPrefix && text.startsWith(conf.commandPrefix))
+            return "command";
 
         return "apps";
     }
@@ -55,6 +57,8 @@ StyledListView {
             return Schemes.query(text);
         case "variant":
             return M3Variants.query(text);
+        case "command":
+            return Commands.query(text);
         case "web":
             return WebSearch.query(text);
         case "files":
@@ -111,6 +115,13 @@ StyledListView {
         },
         State {
             name: "actions"
+
+            PropertyChanges {
+                root.delegate: actionItem
+            }
+        },
+        State {
+            name: "command"
 
             PropertyChanges {
                 root.delegate: actionItem
@@ -314,7 +325,7 @@ StyledListView {
     Binding {
         target: Files
         property: "term"
-        value: root.displayText.slice(GlobalConfig.launcher.filePrefix.length)
+        value: root.displayState === "files" ? root.displayText.slice(GlobalConfig.launcher.filePrefix.length) : ""
         when: root.displayState === "files"
         restoreMode: Binding.RestoreNone
     }
