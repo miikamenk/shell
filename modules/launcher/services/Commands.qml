@@ -5,6 +5,7 @@ import Quickshell
 import Quickshell.Io
 import Caelestia.Config
 import Caelestia.I18n
+import qs.services
 import qs.utils
 
 // Shell commands for the launcher's command prefix, with a short history.
@@ -32,6 +33,21 @@ Singleton {
                 command: ["sh", "-c", command],
                 workingDirectory: Paths.home
             });
+    }
+
+    // Result for the ">todo" action
+    function todoResult(text: string): var {
+        return {
+            name: text.trim() ? Tr.tr("Add \"%1\"").arg(text.trim()) : Tr.tr("Add a todo"),
+            desc: Tr.tr("Adds a task to the dashboard planner"),
+            icon: "add_task",
+            onClicked: list => {
+                if (!text.trim())
+                    return;
+                Notebook.addTodo(text);
+                list.screenState.launcher = false;
+            }
+        };
     }
 
     function result(command: string, fromHistory: bool): var {

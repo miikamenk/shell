@@ -39,7 +39,7 @@ StyledListView {
     function stateForText(text: string): string {
         const prefix = GlobalConfig.launcher.actionPrefix;
         if (text.startsWith(prefix)) {
-            for (const action of ["calc", "scheme", "variant"])
+            for (const action of ["calc", "scheme", "variant", "todo"])
                 if (text.startsWith(`${prefix}${action} `))
                     return action;
 
@@ -66,6 +66,8 @@ StyledListView {
         case "calc":
         case "convert":
             return [0];
+        case "todo":
+            return [Commands.todoResult(text.slice(`${GlobalConfig.launcher.actionPrefix}todo `.length))];
         case "scheme":
             return Schemes.query(text);
         case "variant":
@@ -128,6 +130,13 @@ StyledListView {
         },
         State {
             name: "actions"
+
+            PropertyChanges {
+                root.delegate: actionItem
+            }
+        },
+        State {
+            name: "todo"
 
             PropertyChanges {
                 root.delegate: actionItem
