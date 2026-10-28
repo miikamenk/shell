@@ -2,6 +2,7 @@
 
 #include <qstringlist.h>
 #include <qtconcurrentrun.h>
+#include <qthreadpool.h>
 
 #include <libqalculate/qalculate.h>
 
@@ -25,6 +26,28 @@ Qalculator::Qalculator(QObject* parent)
         CALCULATOR->loadGlobalDefinitions();
         CALCULATOR->loadLocalDefinitions();
     }
+
+    refreshExchangeRates();
+    m_ratesTimer.setInterval(std::chrono::hours(6));
+    connect(&m_ratesTimer, &QTimer::timeout, this, &Qalculator::refreshExchangeRates);
+    m_ratesTimer.start();
+}
+
+void Qalculator::refreshExchangeRates() {
+    QThreadPool::globalInstance()->start([] {
+        {
+            const QMutexLocker locker(&s_calculatorMutex);
+            if (!CALCULATOR->canFetch() || CALCULATOR->checkExchangeRatesDate(1, false, false))
+                return;
+        }
+
+        // The download doesn't touch calculator state, so only lock to swap in the new rates
+        if (!CALCULATOR->fetchExchangeRates(15))
+            return;
+
+        const QMutexLocker locker(&s_calculatorMutex);
+        CALCULATOR->loadExchangeRates();
+    });
 }
 
 QString Qalculator::eval(const QString& expr, bool printExpr) {

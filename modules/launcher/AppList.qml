@@ -36,6 +36,10 @@ StyledListView {
             return "actions";
         }
 
+        const conf = GlobalConfig.launcher;
+        if (conf.filePrefix && text.startsWith(conf.filePrefix))
+            return "files";
+
         return "apps";
     }
 
@@ -49,6 +53,8 @@ StyledListView {
             return Schemes.query(text);
         case "variant":
             return M3Variants.query(text);
+        case "files":
+            return Files.results.length > 0 ? Files.results : [Files.placeholder];
         default:
             return Apps.search(text);
         }
@@ -101,6 +107,13 @@ StyledListView {
         },
         State {
             name: "actions"
+
+            PropertyChanges {
+                root.delegate: actionItem
+            }
+        },
+        State {
+            name: "files"
 
             PropertyChanges {
                 root.delegate: actionItem
@@ -285,6 +298,14 @@ StyledListView {
         VariantItem {
             list: root
         }
+    }
+
+    Binding {
+        target: Files
+        property: "term"
+        value: root.displayText.slice(GlobalConfig.launcher.filePrefix.length)
+        when: root.displayState === "files"
+        restoreMode: Binding.RestoreNone
     }
 
     Connections {

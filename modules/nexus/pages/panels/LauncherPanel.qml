@@ -4,10 +4,23 @@ import QtQuick
 import QtQuick.Layouts
 import Caelestia.Config
 import Caelestia.I18n
+import qs.components.controls
 import qs.modules.nexus.common
 
 PageBase {
     id: root
+
+    readonly property list<MenuItem> fileBackendItems: [
+        MenuItem {
+            text: "fd"
+            icon: "manage_search"
+        },
+        MenuItem {
+            text: "plocate"
+            icon: "database"
+        }
+    ]
+    readonly property list<string> fileBackendValues: ["fd", "plocate"]
 
     title: Tr.tr("Launcher")
     isSubPage: true
@@ -185,6 +198,60 @@ PageBase {
             text: Tr.tr("Launcher actions")
             subtext: Tr.tr("%n action(s)", "", GlobalConfig.launcher.actions.length)
             onClicked: root.nState.openSubPage(15)
+        }
+
+        // File search
+        SectionHeader {
+            text: Tr.tr("File search")
+        }
+
+        TextFieldRow {
+            first: true
+            label: Tr.tr("Prefix")
+            subtext: Tr.tr("Start a search with this to look for files, empty turns it off")
+            value: GlobalConfig.launcher.filePrefix
+            placeholderText: Tr.trCtx("Off", "launcher prefix disabled")
+            maximumLength: 2
+            smallField: true
+            validate: /^[^a-zA-Z0-9\s]{1,2}$/
+            onEditingFinished: value => {
+                if (!value || field.valid)
+                    GlobalConfig.launcher.filePrefix = value;
+            }
+        }
+
+        SelectRow {
+            label: Tr.tr("Backend")
+            subtext: GlobalConfig.launcher.fileSearch.backend === "plocate" ? Tr.tr("Instant, but only finds files indexed by updatedb") : Tr.tr("Walks the folder live and respects .gitignore")
+            menuItems: root.fileBackendItems
+            active: root.fileBackendItems[Math.max(0, root.fileBackendValues.indexOf(GlobalConfig.launcher.fileSearch.backend))]
+            onSelected: item => GlobalConfig.launcher.fileSearch.backend = root.fileBackendValues[root.fileBackendItems.indexOf(item)]
+        }
+
+        TextFieldRow {
+            label: Tr.tr("Search folder")
+            subtext: Tr.tr("Only files under this folder are shown")
+            value: GlobalConfig.launcher.fileSearch.root
+            placeholderText: "~"
+            onEditingFinished: value => GlobalConfig.launcher.fileSearch.root = value || "~"
+        }
+
+        ToggleRow {
+            text: Tr.tr("Include hidden files")
+            subtext: Tr.tr("Search dotfiles and hidden folders too")
+            checked: GlobalConfig.launcher.fileSearch.hidden
+            onToggled: GlobalConfig.launcher.fileSearch.hidden = checked
+        }
+
+        StepperRow {
+            last: true
+            label: Tr.tr("Max results")
+            subtext: Tr.tr("Number of files listed per search")
+            value: GlobalConfig.launcher.fileSearch.maxResults
+            from: 5
+            to: 200
+            stepSize: 5
+            onMoved: v => GlobalConfig.launcher.fileSearch.maxResults = Math.round(v)
         }
     }
 }

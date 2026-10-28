@@ -37,6 +37,16 @@ class LauncherAction : public settings::ObjectNode {
 };
 CONFIG_LIST_TYPE(LauncherAction, LauncherActionList)
 
+class LauncherFileSearch : public settings::ObjectNode {
+    CONFIG_NODE(LauncherFileSearch, settings::ObjectNode)
+
+    // fd | plocate
+    CONFIG_PROPERTY(QString, backend, u"fd"_s)
+    CONFIG_PROPERTY(QString, root, u"~"_s)
+    CONFIG_PROPERTY(bool, hidden, false)
+    CONFIG_PROPERTY(int, maxResults, 40)
+};
+
 class LauncherConfig : public settings::ObjectNode {
     CONFIG_NODE(LauncherConfig, settings::ObjectNode)
 
@@ -46,12 +56,14 @@ class LauncherConfig : public settings::ObjectNode {
     CONFIG_PROPERTY(int, maxWallpapers, 9)
     CONFIG_GLOBAL_PROPERTY(QString, specialPrefix, u"@"_s)
     CONFIG_GLOBAL_PROPERTY(QString, actionPrefix, u">"_s)
+    CONFIG_GLOBAL_PROPERTY(QString, filePrefix, u"/"_s)
     CONFIG_GLOBAL_PROPERTY(bool, enableDangerousActions, false)
     CONFIG_PROPERTY(int, dragThreshold, 50)
     CONFIG_GLOBAL_PROPERTY(bool, vimKeybinds, false)
     CONFIG_GLOBAL_PROPERTY(QStringList, favouriteApps, {})
     CONFIG_GLOBAL_PROPERTY(QStringList, hiddenApps, {})
     CONFIG_GLOBAL_SUBOBJECT(LauncherUseFuzzy, useFuzzy)
+    CONFIG_GLOBAL_SUBOBJECT(LauncherFileSearch, fileSearch)
     CONFIG_GLOBAL_LIST(LauncherActionList, actions,
         DEFAULT_ARG({
             vmap({

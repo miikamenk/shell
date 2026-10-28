@@ -4,6 +4,7 @@
 #include <qobject.h>
 #include <qpair.h>
 #include <qqmlintegration.h>
+#include <qtimer.h>
 
 namespace caelestia::shell {
 
@@ -35,6 +36,8 @@ private:
     static QMutex s_calculatorMutex;
 
     [[nodiscard]] static QPair<QString, QString> evaluate(const QString& expr);
+    // Fetches new exchange rates in the background when the cached ones are over a day old
+    static void refreshExchangeRates();
 
     void applyResult(quint64 gen, const QPair<QString, QString>& result);
     void clearResult();
@@ -44,6 +47,7 @@ private:
     QString m_rawResult;
     bool m_busy = false;
     quint64 m_generation = 0;
+    QTimer m_ratesTimer;
 };
 
 } // namespace caelestia::shell
