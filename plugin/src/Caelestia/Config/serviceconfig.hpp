@@ -20,6 +20,16 @@ class PlayerAlias : public settings::ObjectNode {
 };
 CONFIG_LIST_TYPE(PlayerAlias, PlayerAliasList)
 
+class ServiceNightLight : public settings::ObjectNode {
+    CONFIG_NODE(ServiceNightLight, settings::ObjectNode)
+
+    CONFIG_PROPERTY(int, temperature, 4000)
+    // manual | fixed | sun
+    CONFIG_PROPERTY(QString, schedule, u"manual"_s)
+    CONFIG_PROPERTY(QString, startTime, u"20:00"_s)
+    CONFIG_PROPERTY(QString, endTime, u"07:00"_s)
+};
+
 class ServiceConfig : public settings::ObjectNode {
     CONFIG_NODE(ServiceConfig, settings::ObjectNode)
 
@@ -43,6 +53,7 @@ class ServiceConfig : public settings::ObjectNode {
             vmap({ { u"from"_s, u"com.github.th_ch.youtube_music"_s }, { u"to"_s, u"YT Music"_s } }),
         }))
     CONFIG_GLOBAL_ENUM_PROPERTY(LyricsBackend, lyricsBackend, LyricsBackend::Auto)
+    CONFIG_GLOBAL_SUBOBJECT(ServiceNightLight, nightLight)
 };
 
 } // namespace caelestia::shell::config

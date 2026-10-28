@@ -26,6 +26,7 @@ class UtilitiesToasts : public settings::ObjectNode {
     CONFIG_PROPERTY(bool, kbLayoutChanged, true)
     CONFIG_PROPERTY(bool, kbLimit, true)
     CONFIG_PROPERTY(bool, vpnChanged, true)
+    CONFIG_PROPERTY(bool, nightLightChanged, true)
     CONFIG_PROPERTY(bool, nowPlaying, false)
 };
 
@@ -93,6 +94,7 @@ class UtilitiesConfig : public settings::ObjectNode {
             LIST_ENTRY(wallpaperPlaying, true),
             LIST_ENTRY(dnd, true),
             LIST_ENTRY(colourPicker, true),
+            LIST_ENTRY(nightLight, true),
             LIST_ENTRY(vpn, false),
         }))
 };

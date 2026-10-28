@@ -235,6 +235,12 @@ PageBase {
         }
 
         ToggleRow {
+            text: Tr.tr("Night light changes")
+            checked: GlobalConfig.utilities.toasts.nightLightChanged
+            onToggled: GlobalConfig.utilities.toasts.nightLightChanged = checked
+        }
+
+        ToggleRow {
             text: Tr.tr("VPN changes")
             checked: GlobalConfig.utilities.toasts.vpnChanged
             onToggled: GlobalConfig.utilities.toasts.vpnChanged = checked

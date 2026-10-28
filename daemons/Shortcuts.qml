@@ -166,6 +166,38 @@ Scope {
         target: "colourpicker"
     }
 
+    // qmllint disable unresolved-type
+    CustomShortcut {
+        // qmllint enable unresolved-type
+        name: "nightLight"
+        description: "Toggle night light"
+        onPressed: NightLight.toggle()
+    }
+
+    IpcHandler {
+        function toggle(): void {
+            NightLight.toggle();
+        }
+
+        function enable(): void {
+            NightLight.setActive(true);
+        }
+
+        function disable(): void {
+            NightLight.setActive(false);
+        }
+
+        function setTemperature(temperature: int): void {
+            GlobalConfig.services.nightLight.temperature = Math.max(1000, Math.min(20000, temperature));
+        }
+
+        function isActive(): string {
+            return NightLight.active ? "1" : "0";
+        }
+
+        target: "nightlight"
+    }
+
     IpcHandler {
         function info(title: string, message: string, icon: string): void {
             Toaster.toast(title, message, icon, Toast.Info);
