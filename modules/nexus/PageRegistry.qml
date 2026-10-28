@@ -29,6 +29,13 @@ QtObject {
             description: qsTr("Desktop clock, visualiser"),
             category: "appearance"
         },
+        {
+            id: "nightlight",
+            label: Tr.tr("Night light"),
+            icon: "nightlight",
+            description: Tr.tr("Colour temperature, schedule"),
+            category: "appearance"
+        },
 
         // Connectivity
         // TODO

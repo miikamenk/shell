@@ -59,6 +59,14 @@ QtObject {
                 }
             }
         },
+        Component {
+            // Night light
+            StackPage {
+                Component {
+                    NightLightPage {}
+                }
+            }
+        },
 
         // Connectivity
         Component {
