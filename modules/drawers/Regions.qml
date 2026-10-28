@@ -34,6 +34,12 @@ Region {
     }
 
     R {
+        panel: root.panels.picker
+        y: root.win.height - height
+        height: panel.height * (1 - root.panels.picker.offsetScale) + root.borderThickness
+    }
+
+    R {
         id: sessionRegion
 
         panel: root.panels.sessionWrapper

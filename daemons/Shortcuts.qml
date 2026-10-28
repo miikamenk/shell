@@ -13,6 +13,14 @@ Scope {
     property bool launcherInterrupted
     readonly property bool hasFullscreen: Hypr.hasFullscreenWindow(Hypr.focusedMonitor)
 
+    function togglePicker(tab: int): void {
+        if (hasFullscreen)
+            return;
+        const screenState = ShellState.forActive();
+        screenState.picker = !(screenState.picker && screenState.pickerTab === tab);
+        screenState.pickerTab = tab;
+    }
+
     // qmllint disable unresolved-type
     CustomShortcut {
         // qmllint enable unresolved-type
@@ -109,6 +117,31 @@ Scope {
             const screenState = ShellState.forActive();
             screenState.utilities = !screenState.utilities;
         }
+    }
+
+    // qmllint disable unresolved-type
+    CustomShortcut {
+        // qmllint enable unresolved-type
+        name: "clipboard"
+        description: "Toggle clipboard history"
+        onPressed: root.togglePicker(0)
+    }
+
+    IpcHandler {
+        function toggle(): void {
+            root.togglePicker(0);
+        }
+
+        target: "clipboard"
+    }
+
+    // Called by the wl-paste --watch hooks on every copy
+    IpcHandler {
+        function update(): void {
+            Clipboard.markDirty();
+        }
+
+        target: "cliphistService"
     }
 
     IpcHandler {

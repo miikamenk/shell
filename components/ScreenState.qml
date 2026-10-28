@@ -11,8 +11,12 @@ PersistentProperties {
     property bool dashboard
     property bool utilities
     property bool sidebar
+    property bool picker
 
     // Dashboard state
     property int dashboardTab
     property date dashboardDate: new Date()
+
+    // Picker state
+    property int pickerTab
 }
