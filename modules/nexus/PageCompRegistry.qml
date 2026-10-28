@@ -188,6 +188,14 @@ QtObject {
             }
         },
         Component {
+            // Overview
+            StackPage {
+                Component {
+                    OverviewPage {}
+                }
+            }
+        },
+        Component {
             // Apps
             StackPage {
                 Component {

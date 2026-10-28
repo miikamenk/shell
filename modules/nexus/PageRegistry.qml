@@ -94,6 +94,13 @@ QtObject {
             category: "shell"
         },
         {
+            id: "overview",
+            label: Tr.tr("Overview"),
+            icon: "grid_view",
+            description: Tr.tr("Workspace grid, previews, density"),
+            category: "shell"
+        },
+        {
             id: "apps",
             label: Tr.tr("Apps"),
             icon: "apps",
