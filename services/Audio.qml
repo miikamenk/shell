@@ -18,6 +18,8 @@ Singleton {
     property list<PwNode> sinks: []
     property list<PwNode> sources: []
     property list<PwNode> streams: []
+    // App playback streams, skipping loopbacks and other nodes without an app behind them
+    readonly property list<PwNode> playbackStreams: streams.filter(s => s.properties["media.class"] === "Stream/Output/Audio" && !!s.properties["application.name"])
 
     readonly property PwNode sink: Pipewire.defaultAudioSink
     readonly property PwNode source: Pipewire.defaultAudioSource
@@ -89,6 +91,29 @@ Singleton {
         if (stream?.ready && stream?.audio) {
             stream.audio.muted = muted;
         }
+    }
+
+    function setNodeVolume(node: PwNode, newVolume: real): void {
+        if (node?.ready && node?.audio) {
+            node.audio.muted = false;
+            node.audio.volume = Math.max(0, Math.min(GlobalConfig.services.maxVolume, newVolume));
+        }
+    }
+
+    function toggleNodeMuted(node: PwNode): void {
+        if (node?.ready && node?.audio)
+            node.audio.muted = !node.audio.muted;
+    }
+
+    // The sink a stream is currently linked to
+    function streamTarget(stream: PwNode): PwNode {
+        return Pipewire.linkGroups.values.find(g => g.source?.id === stream?.id && g.target?.isSink)?.target ?? null;
+    }
+
+    // Asks WirePlumber to reroute the stream, which keeps it there for the stream's lifetime
+    function moveStream(stream: PwNode, target: PwNode): void {
+        if (stream && target)
+            Quickshell.execDetached(["pw-metadata", `${stream.id}`, "target.object", target.name]);
     }
 
     function getStreamVolume(stream: PwNode): real {
