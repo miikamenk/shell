@@ -42,6 +42,24 @@ class ServicePomodoro : public settings::ObjectNode {
     CONFIG_PROPERTY(bool, autoAdvance, true)
 };
 
+class ServiceCalendarSource : public settings::ObjectNode {
+    CONFIG_NODE(ServiceCalendarSource, settings::ObjectNode)
+
+    CONFIG_PROPERTY(QString, name, {})
+    // ICS feed, e.g. Google Calendar's "secret address in iCal format"
+    CONFIG_PROPERTY(QString, url, {})
+    CONFIG_PROPERTY(QString, colour, {})
+};
+CONFIG_LIST_TYPE(ServiceCalendarSource, ServiceCalendarSourceList)
+
+class ServiceCalendar : public settings::ObjectNode {
+    CONFIG_NODE(ServiceCalendar, settings::ObjectNode)
+
+    CONFIG_LIST(ServiceCalendarSourceList, sources, {})
+    // Minutes between refetches
+    CONFIG_PROPERTY(int, refreshInterval, 30)
+};
+
 class ServiceConfig : public settings::ObjectNode {
     CONFIG_NODE(ServiceConfig, settings::ObjectNode)
 
@@ -68,6 +86,7 @@ class ServiceConfig : public settings::ObjectNode {
     CONFIG_GLOBAL_SUBOBJECT(ServiceNightLight, nightLight)
     CONFIG_GLOBAL_SUBOBJECT(ServicePomodoro, pomodoro)
     CONFIG_GLOBAL_PROPERTY(bool, timerSound, true)
+    CONFIG_GLOBAL_SUBOBJECT(ServiceCalendar, calendar)
 };
 
 } // namespace caelestia::shell::config

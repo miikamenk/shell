@@ -22,6 +22,13 @@ CustomMouseArea {
     readonly property int nonAnimCurrMonth: screenState.dashboardDate.getMonth()
     readonly property int nonAnimCurrYear: screenState.dashboardDate.getFullYear()
 
+    // Day whose events are listed below the grid
+    property date selectedDate: new Date()
+    readonly property var monthColours: Events.enabled ? Events.coloursForMonth(currYear, currMonth) : ({})
+    readonly property list<var> selectedEvents: Events.enabled ? Events.eventsForDay(selectedDate) : []
+    readonly property bool selectedIsToday: selectedDate.toDateString() === new Date().toDateString()
+    readonly property var nextEvent: Events.enabled && selectedIsToday && selectedEvents.length === 0 ? (Events.upcoming(1)[0] ?? null) : null
+
     readonly property int animDirection: screenState.dashboardDate > currentDate ? -1 : 1
     property real animTranslate
     property real animOpacity: 1
@@ -198,8 +205,47 @@ CustomMouseArea {
 
                     required property var model
 
+                    readonly property bool inMonth: dayItem.model.month === grid.month
+                    readonly property list<string> dots: inMonth ? (root.monthColours[dayItem.model.day] ?? []).slice(0, 3) : []
+                    readonly property bool selected: dayItem.model.date.toDateString() === root.selectedDate.toDateString()
+
                     implicitWidth: implicitHeight
                     implicitHeight: text.implicitHeight + Tokens.padding.small
+
+                    TapHandler {
+                        onTapped: root.selectedDate = dayItem.model.date
+                    }
+
+                    // Selection ring, the today shape covers it when today is selected
+                    StyledRect {
+                        anchors.centerIn: parent
+                        implicitWidth: Math.max(parent.implicitWidth, parent.implicitHeight) + Tokens.padding.extraSmall
+                        implicitHeight: implicitWidth
+                        radius: Tokens.rounding.full
+                        color: "transparent"
+                        border.width: dayItem.selected && !dayItem.model.today ? 1.5 : 0
+                        border.color: Colours.palette.m3primary
+                    }
+
+                    Row {
+                        anchors.horizontalCenter: parent.horizontalCenter
+                        anchors.bottom: parent.bottom
+                        anchors.bottomMargin: -1
+                        spacing: 2
+
+                        Repeater {
+                            model: dayItem.dots
+
+                            StyledRect {
+                                required property string modelData
+
+                                implicitWidth: 4
+                                implicitHeight: 4
+                                radius: 2
+                                color: modelData || Colours.palette.m3secondary
+                            }
+                        }
+                    }
 
                     StyledText {
                         id: text
@@ -254,6 +300,69 @@ CustomMouseArea {
                     sourceColor: Colours.palette.m3onSurface
                     colorizationColor: Colours.palette.m3onPrimary
                 }
+            }
+        }
+
+        // Events on the selected day
+        ColumnLayout {
+            Layout.fillWidth: true
+            Layout.topMargin: Tokens.spacing.small
+            visible: Events.enabled
+            spacing: Tokens.spacing.extraSmall
+
+            StyledText {
+                text: root.selectedIsToday ? Tr.tr("Today") : Tr.formatDateTime(root.selectedDate, "dddd d MMMM")
+                color: Colours.palette.m3primary
+                font: Tokens.font.label.large
+            }
+
+            Repeater {
+                model: root.selectedEvents.slice(0, 3)
+
+                RowLayout {
+                    id: eventRow
+
+                    required property var modelData
+
+                    Layout.fillWidth: true
+                    spacing: Tokens.spacing.small
+
+                    StyledRect {
+                        implicitWidth: 3
+                        Layout.fillHeight: true
+                        radius: 2
+                        color: eventRow.modelData.colour.a > 0 ? eventRow.modelData.colour : Colours.palette.m3secondary
+                    }
+
+                    StyledText {
+                        text: eventRow.modelData.allDay ? Tr.tr("All day") : Tr.formatDateTime(eventRow.modelData.start, Units.twelveHourClock ? "h:mm A" : "hh:mm")
+                        color: Colours.palette.m3onSurfaceVariant
+                        font: Tokens.font.mono.small
+                    }
+
+                    StyledText {
+                        Layout.fillWidth: true
+                        text: eventRow.modelData.title
+                        font: Tokens.font.body.small
+                        elide: Text.ElideRight
+                    }
+                }
+            }
+
+            StyledText {
+                visible: root.selectedEvents.length > 3
+                text: Tr.trN("%n more", "%n more", root.selectedEvents.length - 3)
+                color: Colours.palette.m3outline
+                font: Tokens.font.label.medium
+            }
+
+            StyledText {
+                Layout.fillWidth: true
+                visible: root.selectedEvents.length === 0
+                text: root.nextEvent ? Tr.tr("Nothing today · next: %1, %2").arg(root.nextEvent.title).arg(Tr.formatDateTime(root.nextEvent.start, root.nextEvent.allDay ? "ddd d MMM" : (Units.twelveHourClock ? "ddd d MMM h:mm A" : "ddd d MMM hh:mm"))) : Tr.tr("No events")
+                color: Colours.palette.m3outline
+                font: Tokens.font.body.small
+                elide: Text.ElideRight
             }
         }
     }

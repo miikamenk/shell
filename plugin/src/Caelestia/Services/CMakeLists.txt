@@ -20,6 +20,7 @@ qml_module(caelestia-services
         networkusage.cpp
         hyprdevices.cpp
         hyprextras.cpp
+        calendarevents.cpp
     LIBRARIES
         Qt::Concurrent
         Qt::DBus
@@ -27,6 +28,7 @@ qml_module(caelestia-services
         PkgConfig::Pipewire
         PkgConfig::Aubio
         PkgConfig::Cava
+        PkgConfig::Libical
         Sensors::Sensors
         caelestia-util
         caelestia-core

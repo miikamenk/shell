@@ -43,6 +43,31 @@ PageBase {
         }
     ]
 
+    readonly property list<var> calendarFields: [
+        {
+            key: "name",
+            label: Tr.tr("Name"),
+            type: "text",
+            placeholder: Tr.tr("Personal"),
+            defaultValue: ""
+        },
+        {
+            key: "url",
+            label: Tr.tr("ICS link"),
+            type: "text",
+            hint: Tr.tr("In Google Calendar: Settings → your calendar → Secret address in iCal format"),
+            placeholder: "https://calendar.google.com/calendar/ical/…/basic.ics",
+            defaultValue: ""
+        },
+        {
+            key: "colour",
+            label: Tr.tr("Colour"),
+            type: "text",
+            hint: Tr.tr("Hex colour for this calendar's dots, empty uses the theme"),
+            placeholder: "#4285f4",
+            defaultValue: ""
+        }
+    ]
     readonly property list<var> aliasFields: [
         {
             key: "from",
@@ -97,6 +122,44 @@ PageBase {
             text: Tr.tr("Notifications")
             subtext: Tr.tr("Notifications, toasts, timeouts")
             onClicked: root.nState.openSubPage(1)
+        }
+
+        // Calendar
+        SectionHeader {
+            text: Tr.tr("Calendar")
+        }
+
+        ObjectListEditor {
+            function labelFor(item: var): string {
+                return item.name || Tr.tr("Unnamed calendar");
+            }
+
+            // The link usually carries a private token, so only show where it points
+            function subtextFor(item: var): string {
+                const match = (item.url ?? "").match(/^\w+:\/\/([^/]+)/);
+                return match ? match[1] : Tr.tr("No link set");
+            }
+
+            rootParent: root.flickable
+            values: GlobalConfig.services.calendar.sources
+            fields: root.calendarFields
+            rowIcon: "calendar_month"
+            addLabel: Tr.tr("Add calendar")
+            addHeader: Tr.tr("Add calendar feed")
+            editHeader: Tr.tr("Edit calendar feed")
+            emptyLabel: Tr.tr("Add an ICS link to show events in the dashboard calendar")
+            onEdited: values => GlobalConfig.services.calendar.sources = values
+        }
+
+        StepperRow {
+            last: true
+            label: Tr.tr("Refresh interval")
+            subtext: Tr.tr("Minutes between calendar updates")
+            value: GlobalConfig.services.calendar.refreshInterval
+            from: 5
+            to: 720
+            stepSize: 5
+            onMoved: v => GlobalConfig.services.calendar.refreshInterval = Math.round(v)
         }
 
         // Security
