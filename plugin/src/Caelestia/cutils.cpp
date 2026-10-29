@@ -11,6 +11,7 @@
 #include <qregularexpression.h>
 #include <qtconcurrentrun.h>
 
+#include "iconprovider.hpp"
 #include "util/metaenum.hpp"
 
 namespace {
@@ -78,11 +79,16 @@ void CUtils::saveItem(
         Qt::SingleShotConnection);
 }
 
-// Platform themes (KDE's in particular) set up their icon engine on the first icon lookup. If that
-// lookup comes from an asynchronous Image it happens on the QQuickPixmapReader thread, the engine is
-// parented across threads and app icons can stay blank for the whole session.
-bool CUtils::warmUpIconTheme() {
-    return !QIcon::fromTheme(QStringLiteral("application-x-executable")).pixmap(16).isNull();
+bool CUtils::installIconProvider() {
+    auto* engine = qmlEngine(this);
+    if (!engine)
+        return false;
+    // Platform themes (KDE's in particular) also set up their icon engine on the first lookup, so do
+    // it here on the main thread before anything else asks for an icon
+    QIcon::fromTheme(QStringLiteral("application-x-executable")).pixmap(16);
+    engine->removeImageProvider(QStringLiteral("icon"));
+    engine->addImageProvider(QStringLiteral("icon"), new IconProvider);
+    return true;
 }
 
 bool CUtils::copyFile(const QUrl& source, const QUrl& target, bool overwrite) {

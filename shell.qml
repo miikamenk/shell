@@ -21,9 +21,9 @@ import qs.daemons
 ShellRoot {
     id: root
 
-    // Evaluated before any child completes, so the icon theme loads on the main thread
-    // before the first asynchronous icon request (see CUtils::warmUpIconTheme)
-    readonly property bool iconThemeReady: CUtils.warmUpIconTheme()
+    // Evaluated before any child completes, so it is in place before the first icon request
+    // (see CUtils::installIconProvider)
+    readonly property bool iconProviderInstalled: CUtils.installIconProvider()
 
     settings.watchFiles: true
 

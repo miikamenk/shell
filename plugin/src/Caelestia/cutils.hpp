@@ -25,8 +25,8 @@ public:
     Q_INVOKABLE void saveItem(QQuickItem* target, const QUrl& path, const QRect& rect, const QJSValue& onSaved = {},
         const QJSValue& onFailed = {});
 
-    // Loads the icon theme on the calling (main) thread, see the definition for why
-    Q_INVOKABLE static bool warmUpIconTheme();
+    // Replaces image://icon with a provider that looks icons up on the main thread, see IconProvider
+    Q_INVOKABLE bool installIconProvider();
     Q_INVOKABLE static bool copyFile(const QUrl& source, const QUrl& target, bool overwrite = true);
     Q_INVOKABLE static bool deleteFile(const QUrl& path);
     Q_INVOKABLE static QString toLocalFile(const QUrl& url);
