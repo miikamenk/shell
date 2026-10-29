@@ -4,6 +4,7 @@ import QtQuick
 import Quickshell
 import Quickshell.Hyprland
 import Quickshell.Io
+import Caelestia.Config
 import Caelestia.I18n
 import Caelestia.Services
 import qs.components.misc
@@ -46,6 +47,8 @@ Singleton {
     property bool announcedCapsLock
     property bool announcedNumLock
     property string announcedKbLayout
+    // False until the first keyboard shows up, so the initial state is not toasted
+    property bool hadKeyboard
 
     signal configReloaded
 
