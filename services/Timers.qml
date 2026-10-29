@@ -90,6 +90,17 @@ Singleton {
         return ms;
     }
 
+    // "10m tea" adds a 10 minute timer named tea. Returns whether the text had a valid duration
+    function addFromText(text: string): bool {
+        text = text.trim();
+        const space = text.indexOf(" ");
+        const duration = parseDuration(space < 0 ? text : text.slice(0, space));
+        if (duration <= 0)
+            return false;
+        addTimer(duration, space < 0 ? "" : text.slice(space + 1).trim());
+        return true;
+    }
+
     function addTimer(duration: real, name: string): void {
         if (duration <= 0)
             return;

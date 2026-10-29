@@ -13,14 +13,8 @@ ColumnLayout {
     id: root
 
     function addFromField(): void {
-        // "10m tea" adds a 10 minute timer named tea
-        const text = field.text.trim();
-        const space = text.indexOf(" ");
-        const duration = Timers.parseDuration(space < 0 ? text : text.slice(0, space));
-        if (duration > 0) {
-            Timers.addTimer(duration, space < 0 ? "" : text.slice(space + 1).trim());
+        if (Timers.addFromText(field.text))
             field.text = "";
-        }
     }
 
     anchors.fill: parent

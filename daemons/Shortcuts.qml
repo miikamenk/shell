@@ -248,9 +248,9 @@ Scope {
     }
 
     IpcHandler {
-        // Duration like "10m", "1h30m" or "25:00", optionally followed by a name
-        function start(duration: string, name: string): void {
-            Timers.addTimer(Timers.parseDuration(duration), name);
+        // Duration like "10m", "1h30m" or "25:00", optionally followed by a name: "10m tea"
+        function start(timer: string): void {
+            Timers.addFromText(timer);
         }
 
         function stopwatch(): void {
