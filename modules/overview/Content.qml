@@ -202,7 +202,7 @@ Item {
         anchors.fill: parent
         color: Colours.palette.m3scrim
         opacity: 0
-        Component.onCompleted: opacity = 0.55
+        Component.onCompleted: opacity = 0.7
 
         Behavior on opacity {
             Anim {
@@ -332,11 +332,22 @@ Item {
             }
         }
 
-        StyledText {
+        // On a pill so it stays readable over whatever is behind the scrim
+        StyledRect {
             Layout.alignment: Qt.AlignHCenter
-            text: Tr.tr("Click to switch, drag windows between workspaces, middle click to close, type to filter")
-            color: Colours.palette.m3outline
-            font: Tokens.font.label.medium
+            implicitWidth: hint.implicitWidth + Tokens.padding.large * 2
+            implicitHeight: hint.implicitHeight + Tokens.padding.small * 2
+            radius: Tokens.rounding.full
+            color: Colours.palette.m3surfaceContainer
+
+            StyledText {
+                id: hint
+
+                anchors.centerIn: parent
+                text: Tr.tr("Click to switch, drag windows between workspaces, middle click to close, type to filter")
+                color: Colours.palette.m3onSurfaceVariant
+                font: Tokens.font.label.medium
+            }
         }
     }
 
