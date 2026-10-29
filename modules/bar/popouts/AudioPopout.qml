@@ -77,8 +77,10 @@ Item {
                     text: sinkRow.modelData.description || sinkRow.modelData.name
                 }
 
+                // Fixed width so the sliders line up whatever the device names are
                 MixerSlider {
-                    Layout.preferredWidth: root.implicitWidth * 0.32
+                    Layout.fillWidth: false
+                    Layout.preferredWidth: Math.round(root.implicitWidth * 0.38)
                     node: sinkRow.modelData
                 }
             }
