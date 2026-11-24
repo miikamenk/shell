@@ -2,6 +2,7 @@ import QtQuick.Layouts
 import Caelestia.Config
 import Caelestia.I18n
 import qs.modules.nexus.common
+import qs.modules.touchdash
 
 PageBase {
     id: root
@@ -72,11 +73,18 @@ PageBase {
 
         NavRow {
             first: true
-            last: true
             icon: "border_outer"
             text: qsTr("Screen border")
             subtext: Config.border.thickness > 0 ? qsTr("%1 px thick").arg(Config.border.clampedThickness) : qsTr("Hidden")
             onClicked: root.nState.openSubPage(13)
+        }
+
+        NavRow {
+            last: true
+            icon: "touch_app"
+            text: qsTr("Touch dashboard")
+            subtext: TouchDashConfig.enabled ? qsTr("On %1").arg(TouchDashConfig.screen) : qsTr("Disabled")
+            onClicked: root.nState.openSubPage(16)
         }
     }
 }

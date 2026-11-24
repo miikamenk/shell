@@ -185,6 +185,11 @@ QtObject {
                 Component {
                     LauncherActions {}
                 }
+
+                // Touch dashboard (sub-page 16)
+                Component {
+                    TouchDashPanel {}
+                }
             }
         },
         Component {

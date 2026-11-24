@@ -16,6 +16,7 @@ import qs.modules.drawers
 import qs.modules.lock
 import qs.modules.overview
 import qs.modules.polkit
+import qs.modules.touchdash
 import qs.daemons
 
 ShellRoot {
@@ -56,6 +57,7 @@ ShellRoot {
     AreaPicker {}
     Cheatsheet {}
     Overview {}
+    TouchDash {}
 
     Loader {
         active: Config.lock.enabled
