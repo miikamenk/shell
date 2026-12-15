@@ -6,6 +6,7 @@ import Caelestia.Config
 import Caelestia.I18n
 import qs.components
 import qs.services
+import qs.modules.touchdash
 
 StyledRect {
     id: root
@@ -140,6 +141,46 @@ StyledRect {
                 text: Time.amPmStr.toLowerCase()
                 font: Tokens.font.body.builders.small.scale(0.9).build()
                 color: root.colour
+            }
+        }
+
+        // Blood sugar from Nightscout (configured in Nexus > Touch dashboard)
+        Loader {
+            Layout.alignment: Qt.AlignHCenter
+            Layout.fillWidth: true
+            asynchronous: true
+            active: Glucose.configured
+            visible: active
+
+            sourceComponent: ColumnLayout {
+                readonly property color accent: Glucose.stale ? Colours.palette.m3onSurfaceVariant : Glucose.level.endsWith("ow") ? Colours.palette.m3error : Glucose.level.endsWith("igh") ? Colours.palette.m3tertiary : root.colour
+
+                spacing: 0
+
+                StyledRect {
+                    Layout.fillWidth: true
+                    Layout.leftMargin: -Tokens.padding.extraSmall
+                    Layout.rightMargin: -Tokens.padding.extraSmall
+                    Layout.topMargin: Tokens.padding.extraSmall / 2
+                    Layout.bottomMargin: 4
+                    implicitHeight: 1
+                    color: Colours.palette.m3outlineVariant
+                }
+
+                MaterialIcon {
+                    Layout.alignment: Qt.AlignHCenter
+                    text: Glucose.hasReading && !Glucose.stale ? Glucose.trendIcon : "water_drop"
+                    color: parent.accent
+                    fontStyle: Tokens.font.icon.small
+                }
+
+                StyledText {
+                    Layout.alignment: Qt.AlignHCenter
+                    text: Glucose.valueText
+                    font: Tokens.font.body.builders.small.scale(0.95).build()
+                    color: parent.accent
+                    opacity: Glucose.stale ? 0.5 : 1
+                }
             }
         }
     }

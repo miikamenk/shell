@@ -4,6 +4,7 @@ import qs.components
 import qs.components.filedialog
 import qs.services
 import qs.modules.dashboard.dash
+import qs.modules.touchdash
 
 GridLayout {
     id: root
@@ -95,6 +96,23 @@ GridLayout {
 
         Media {
             id: media
+        }
+    }
+
+    // Blood sugar graph across the whole width, only when Nightscout is set up
+    Rect {
+        Layout.row: 2
+        Layout.columnSpan: 6
+        Layout.fillWidth: true
+        Layout.preferredHeight: glucose.implicitHeight
+        visible: Glucose.configured
+
+        radius: Tokens.rounding.extraLarge
+
+        GlucoseCard {
+            id: glucose
+
+            anchors.fill: parent
         }
     }
 

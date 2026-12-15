@@ -3,6 +3,7 @@ import QtQuick.Layouts
 import Caelestia.Config
 import qs.components
 import qs.services
+import qs.modules.touchdash
 
 RowLayout {
     id: root
@@ -42,6 +43,38 @@ RowLayout {
 
         Resources {
             Layout.fillWidth: true
+        }
+
+        // Latest blood sugar and the last 3 hours, only when Nightscout is set up
+        StyledRect {
+            Layout.fillWidth: true
+            implicitHeight: glucoseLayout.implicitHeight + Tokens.padding.large * 2
+            visible: Glucose.configured
+
+            radius: Tokens.rounding.medium
+            color: Colours.tPalette.m3surfaceContainer
+
+            ColumnLayout {
+                id: glucoseLayout
+
+                anchors.fill: parent
+                anchors.margins: Tokens.padding.large
+                anchors.leftMargin: Tokens.padding.largeIncreased
+                anchors.rightMargin: Tokens.padding.largeIncreased
+                spacing: Tokens.spacing.small
+
+                GlucoseReadout {
+                    Layout.fillWidth: true
+                }
+
+                GlucoseGraph {
+                    Layout.fillWidth: true
+                    Layout.preferredHeight: 64
+                    hours: 3
+                    showLabels: false
+                    dotSize: 3
+                }
+            }
         }
 
         StyledRect {
