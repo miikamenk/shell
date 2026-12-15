@@ -28,32 +28,147 @@ Singleton {
     // Every card the dashboard can show. size is the default width on a landscape strip,
     // height is used instead in portrait.
     readonly property var cardInfo: ({
-            clock: { name: qsTr("Clock"), icon: "schedule", size: 240, height: 300 },
-            media: { name: qsTr("Media"), icon: "music_note", size: 920, height: 640 },
-            cpu: { name: qsTr("CPU"), icon: "memory", size: 360, height: 220 },
-            gpu: { name: qsTr("GPU"), icon: "monitor", size: 360, height: 220 },
-            memory: { name: qsTr("Memory"), icon: "memory_alt", size: 300, height: 220 },
-            storage: { name: qsTr("Storage"), icon: "hard_disk", size: 300, height: 220 },
-            network: { name: qsTr("Network"), icon: "lan", size: 360, height: 260 },
-            calendar: { name: qsTr("Calendar"), icon: "calendar_month", size: 420, height: 400 },
-            timers: { name: qsTr("Timers"), icon: "timer", size: 440, height: 380 },
-            focus: { name: qsTr("Pomodoro"), icon: "self_improvement", size: 440, height: 380 },
-            todo: { name: qsTr("Todo"), icon: "checklist", size: 440, height: 300 },
-            notes: { name: qsTr("Notes"), icon: "sticky_note_2", size: 440, height: 180 }
+            clock: {
+                name: qsTr("Clock"),
+                icon: "schedule",
+                size: 240,
+                height: 300
+            },
+            media: {
+                name: qsTr("Media"),
+                icon: "music_note",
+                size: 920,
+                height: 640
+            },
+            cpu: {
+                name: qsTr("CPU"),
+                icon: "memory",
+                size: 360,
+                height: 220
+            },
+            gpu: {
+                name: qsTr("GPU"),
+                icon: "monitor",
+                size: 360,
+                height: 220
+            },
+            memory: {
+                name: qsTr("Memory"),
+                icon: "memory_alt",
+                size: 300,
+                height: 220
+            },
+            storage: {
+                name: qsTr("Storage"),
+                icon: "hard_disk",
+                size: 300,
+                height: 220
+            },
+            network: {
+                name: qsTr("Network"),
+                icon: "lan",
+                size: 360,
+                height: 260
+            },
+            calendar: {
+                name: qsTr("Calendar"),
+                icon: "calendar_month",
+                size: 420,
+                height: 400
+            },
+            timers: {
+                name: qsTr("Timers"),
+                icon: "timer",
+                size: 440,
+                height: 380
+            },
+            focus: {
+                name: qsTr("Pomodoro"),
+                icon: "self_improvement",
+                size: 440,
+                height: 380
+            },
+            todo: {
+                name: qsTr("Todo"),
+                icon: "checklist",
+                size: 440,
+                height: 300
+            },
+            notes: {
+                name: qsTr("Notes"),
+                icon: "sticky_note_2",
+                size: 440,
+                height: 180
+            }
         })
 
     readonly property var defaultCards: [
-        { id: "clock", enabled: true, size: 240, stack: false },
-        { id: "media", enabled: true, size: 920, stack: false },
-        { id: "cpu", enabled: true, size: 360, stack: false },
-        { id: "gpu", enabled: true, size: 360, stack: true },
-        { id: "memory", enabled: true, size: 300, stack: false },
-        { id: "storage", enabled: true, size: 300, stack: true },
-        { id: "calendar", enabled: true, size: 420, stack: false },
-        { id: "timers", enabled: true, size: 440, stack: false },
-        { id: "focus", enabled: true, size: 440, stack: false },
-        { id: "todo", enabled: true, size: 440, stack: false },
-        { id: "notes", enabled: true, size: 440, stack: true }
+        {
+            id: "clock",
+            enabled: true,
+            size: 240,
+            stack: false
+        },
+        {
+            id: "media",
+            enabled: true,
+            size: 920,
+            stack: false
+        },
+        {
+            id: "cpu",
+            enabled: true,
+            size: 360,
+            stack: false
+        },
+        {
+            id: "gpu",
+            enabled: true,
+            size: 360,
+            stack: true
+        },
+        {
+            id: "memory",
+            enabled: true,
+            size: 300,
+            stack: false
+        },
+        {
+            id: "storage",
+            enabled: true,
+            size: 300,
+            stack: true
+        },
+        {
+            id: "calendar",
+            enabled: true,
+            size: 420,
+            stack: false
+        },
+        {
+            id: "timers",
+            enabled: true,
+            size: 440,
+            stack: false
+        },
+        {
+            id: "focus",
+            enabled: true,
+            size: 440,
+            stack: false
+        },
+        {
+            id: "todo",
+            enabled: true,
+            size: 440,
+            stack: false
+        },
+        {
+            id: "notes",
+            enabled: true,
+            size: 440,
+            stack: true
+        }
     ]
 
     // Saved list with unknown ids dropped and missing fields filled in
@@ -68,7 +183,12 @@ Singleton {
     }
 
     function setCards(list: var): void {
-        adapter.cards = list.map(c => ({ id: c.id, enabled: c.enabled, size: c.size, stack: c.stack }));
+        adapter.cards = list.map(c => ({
+                    id: c.id,
+                    enabled: c.enabled,
+                    size: c.size,
+                    stack: c.stack
+                }));
     }
 
     function updateCard(index: int, patch: var): void {
@@ -86,7 +206,14 @@ Singleton {
     }
 
     function addCard(id: string): void {
-        setCards(cards.concat([{ id, enabled: true, size: cardInfo[id].size, stack: false }]));
+        setCards(cards.concat([
+            {
+                id,
+                enabled: true,
+                size: cardInfo[id].size,
+                stack: false
+            }
+        ]));
     }
 
     function resetCards(): void {

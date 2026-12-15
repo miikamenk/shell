@@ -289,8 +289,8 @@ PageBase {
             subtext: qsTr("Shares a column with the card above it in the list, so they scroll together")
             checked: root.editCard?.stack ?? false
             onToggled: TouchDashConfig.updateCard(root.editIndex, {
-                    stack: checked
-                })
+                stack: checked
+            })
         }
 
         RowButton {

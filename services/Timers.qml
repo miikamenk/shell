@@ -105,13 +105,15 @@ Singleton {
         if (duration <= 0)
             return;
         now = Date.now();
-        timers = [...timers, {
+        timers = [...timers,
+            {
                 id: `${now}`,
                 name: name || Tr.tr("Timer"),
                 duration,
                 endsAt: now + duration,
                 remaining: duration
-            }];
+            }
+        ];
         save();
     }
 

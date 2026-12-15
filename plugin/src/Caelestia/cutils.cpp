@@ -11,8 +11,8 @@
 #include <qregularexpression.h>
 #include <qtconcurrentrun.h>
 
-#include "iconprovider.hpp"
 #include "util/metaenum.hpp"
+#include "iconprovider.hpp"
 
 namespace {
 

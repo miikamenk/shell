@@ -20,19 +20,21 @@ Singleton {
         if (!text)
             return;
         const now = Date.now();
-        todos = [...todos, {
+        todos = [...todos,
+            {
                 id: `${now}`,
                 text,
                 done: false,
                 created: now
-            }];
+            }
+        ];
         save();
     }
 
     function toggleTodo(id: string): void {
         todos = todos.map(t => t.id === id ? Object.assign({}, t, {
-                    done: !t.done
-                }) : t);
+                done: !t.done
+            }) : t);
         save();
     }
 
@@ -43,8 +45,8 @@ Singleton {
             return;
         }
         todos = todos.map(t => t.id === id ? Object.assign({}, t, {
-                    text
-                }) : t);
+                text
+            }) : t);
         save();
     }
 

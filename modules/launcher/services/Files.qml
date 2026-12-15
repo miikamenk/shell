@@ -102,8 +102,9 @@ Singleton {
 
         interval: 150
         onTriggered: {
+            // When stopping a running search, onExited picks up the newest term
             if (proc.running)
-                proc.running = false; // onExited picks up the newest term
+                proc.running = false;
             else
                 root.start();
         }
