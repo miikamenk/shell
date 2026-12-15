@@ -40,7 +40,9 @@ CONFIG_LIST_TYPE(LauncherAction, LauncherActionList)
 class LauncherWebEngine : public settings::ObjectNode {
     CONFIG_NODE(LauncherWebEngine, settings::ObjectNode)
 
-    CONFIG_PROPERTY(QString, key, {})
+    // Shadows the non-virtual Node::key(), which the settings code only calls on Node itself.
+    // Renaming it would break existing launcher.webEngines configs.
+    CONFIG_PROPERTY(QString, key, {}) // NOLINT(bugprone-derived-method-shadowing-base-method)
     CONFIG_PROPERTY(QString, name, {})
     CONFIG_PROPERTY(QString, icon, u"travel_explore"_s)
     // %s is replaced with the url-encoded query

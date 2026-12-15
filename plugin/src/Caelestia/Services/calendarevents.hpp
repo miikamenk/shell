@@ -3,6 +3,7 @@
 #include <qcolor.h>
 #include <qdatetime.h>
 #include <qnetworkaccessmanager.h>
+#include <qnetworkreply.h>
 #include <qobject.h>
 #include <qqmlintegration.h>
 #include <qtimer.h>
@@ -75,6 +76,7 @@ private:
     };
 
     [[nodiscard]] QString cachePath(const QString& url) const;
+    void feedReplied(QNetworkReply* reply, int index, int generation);
     void fetched(int generation);
     void setLoading(bool loading);
     [[nodiscard]] static QVariantMap toVariant(const CalendarEvent& event);
