@@ -10,6 +10,7 @@ import qs.components
 import qs.components.containers
 import qs.components.controls
 import qs.components.misc
+import qs.components.widgets
 import qs.services
 
 // Always-on fullscreen touch dashboard for a small secondary screen.
@@ -47,6 +48,44 @@ Scope {
         onTriggered: root.show()
     }
 
+    // Wallpaper for the touch screen. The shell's own background is off there (the
+    // whole screen is disabled in monitors/<screen>/shell.json to keep the bar away),
+    // so draw a slice of the current wallpaper here, behind the dashboard.
+    LazyLoader {
+        active: root.available && TouchDashConfig.showWallpaper
+
+        StyledWindow {
+            id: wallWin
+
+            screen: root.targetScreen
+            name: "touchdash-wallpaper"
+            WlrLayershell.exclusionMode: ExclusionMode.Ignore
+            WlrLayershell.layer: WlrLayer.Background
+            color: "black"
+
+            anchors.top: true
+            anchors.bottom: true
+            anchors.left: true
+            anchors.right: true
+
+            Item {
+                anchors.fill: parent
+                clip: true
+
+                // Fill at a normal 16:9 shape, then slide it so the chosen band of the
+                // image lands on the strip instead of a squashed or centre-only crop
+                WallpaperImpl {
+                    readonly property real slack: Math.max(0, height - wallWin.height)
+
+                    width: Math.max(wallWin.width, wallWin.height * 16 / 9)
+                    height: Math.max(wallWin.height, width * 9 / 16)
+                    x: (wallWin.width - width) / 2
+                    y: -slack * TouchDashConfig.wallpaperFocus
+                }
+            }
+        }
+    }
+
     LazyLoader {
         active: root.available && props.shown
 
@@ -55,7 +94,8 @@ Scope {
             name: "touchdash"
             WlrLayershell.exclusionMode: ExclusionMode.Ignore
             WlrLayershell.layer: WlrLayer.Top
-            WlrLayershell.keyboardFocus: WlrKeyboardFocus.None
+            // Only take keyboard focus while a card with text fields (timers, todo, notes) is on screen
+            WlrLayershell.keyboardFocus: content.wantsKeyboard ? WlrKeyboardFocus.OnDemand : WlrKeyboardFocus.None
 
             anchors.top: true
             anchors.bottom: true
@@ -63,7 +103,11 @@ Scope {
             anchors.right: true
 
             Content {
+                id: content
+
                 anchors.fill: parent
+                targetScreen: root.targetScreen
+                monitor: Brightness.getMonitorForScreen(root.targetScreen) ?? null
                 onHideRequested: root.hide()
             }
         }

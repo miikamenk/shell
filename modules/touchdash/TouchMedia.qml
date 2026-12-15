@@ -72,7 +72,7 @@ StyledRect {
 
         Item {
             // Smaller cover when the lyrics column needs the room
-            readonly property real hSize: Math.min(layout.height, root.lyricsVisible ? 240 : 320)
+            readonly property real hSize: Math.min(layout.height, root.lyricsVisible ? 200 : 260)
 
             Layout.alignment: Qt.AlignCenter
             Layout.fillWidth: !root.horizontal
