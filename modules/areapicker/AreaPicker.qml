@@ -17,8 +17,13 @@ Scope {
 
     function launch(action: string, freeze: bool): void {
         // Like ii, triggering record again while a recording runs stops it
-        if ((action === "record" || action === "recordSound") && Recorder.running) {
+        // Also stop when the picker is parked on a recording but Recorder.running
+        // is out of sync (e.g. the recorder died), so the border can't get stuck
+        const parked = root.active && root.recording;
+        if ((action === "record" || action === "recordSound") && (Recorder.running || parked)) {
             Recorder.stop();
+            if (parked)
+                root.activeAsync = false;
             return;
         }
 
@@ -60,7 +65,8 @@ Scope {
         }
 
         Variants {
-            model: Screens.screens
+            // All outputs, including ones with the shell disabled (e.g. the touch dashboard screen)
+            model: Quickshell.screens
 
             StyledWindow {
                 id: win
