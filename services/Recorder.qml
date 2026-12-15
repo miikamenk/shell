@@ -28,6 +28,13 @@ Singleton {
         checkProc.running = true;
     }
 
+    // gpu-screen-recorder inherits the command's stdout/stderr. If those are our
+    // pipes, they close when `caelestia record` exits (~1s after start) and the
+    // recorder dies of SIGPIPE on its next status line. Detach output first.
+    function runRecord(args: list<string>): void {
+        commandProc.exec(["sh", "-c", 'exec "$@" >/dev/null 2>&1', "sh", ...args]);
+    }
+
     function togglePause(): void {
         needsPause = true;
         checkProc.running = true;
@@ -52,14 +59,14 @@ Singleton {
             const running = code === 0;
 
             if (running && root.needsStop) {
-                commandProc.exec(["caelestia", "record"]);
+                root.runRecord(["caelestia", "record"]);
                 props.running = false;
                 props.paused = false;
             } else if (running && root.needsPause) {
-                commandProc.exec(["caelestia", "record", "-p"]);
+                root.runRecord(["caelestia", "record", "-p"]);
                 props.paused = !props.paused;
             } else if (!running && root.needsStart) {
-                commandProc.exec(["caelestia", "record", ...root.startArgs]);
+                root.runRecord(["caelestia", "record", ...root.startArgs]);
                 props.running = true;
                 props.paused = false;
                 props.elapsed = 0;
